@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Makrovizsga – makroökonómia gyakorló</title>
+<meta name="description" content="Interaktív makroökonómia vizsgafelkészítő: elmélet, számolás, vizsgaszimuláció.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M14 46V20l18 16 18-16v26' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('makrovizsga.theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Kezdőlap">
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-text">Makrovizsga</span>
+  </a>
+  <nav class="mainnav" id="mainnav" aria-label="Fő menü">
+    <a href="#/" data-nav="home">Kezdőlap</a>
+    <a href="#/tanulas" data-nav="tanulas">Tanulás</a>
+    <a href="#/elmelet" data-nav="elmelet">Elmélet</a>
+    <a href="#/szamolas" data-nav="szamolas">Számolás</a>
+    <a href="#/vegyes" data-nav="vegyes">Vegyes</a>
+    <a href="#/vizsga" data-nav="vizsga">Vizsga</a>
+    <a href="#/hibak" data-nav="hibak">Hibáim</a>
+    <a href="#/abrak" data-nav="abrak">Ábrák</a>
+  </nav>
+  <button class="iconbtn" id="themeBtn" type="button" aria-label="Sötét / világos mód váltása" title="Sötét / világos mód">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A7 7 0 0 1 12 3z"/></svg>
+  </button>
+</header>
+
+<main id="app" class="app" tabindex="-1">
+  <noscript>Az alkalmazás működéséhez engedélyezd a JavaScriptet.</noscript>
+</main>
+
+<nav class="bottomnav" aria-label="Gyors menü">
+  <a href="#/" data-nav="home"><span class="bi">🏠</span><span>Kezdő</span></a>
+  <a href="#/tanulas" data-nav="tanulas"><span class="bi">📖</span><span>Tanulás</span></a>
+  <a href="#/elmelet" data-nav="elmelet"><span class="bi">💡</span><span>Elmélet</span></a>
+  <a href="#/szamolas" data-nav="szamolas"><span class="bi">🧮</span><span>Számolás</span></a>
+  <a href="#/vizsga" data-nav="vizsga"><span class="bi">⏱️</span><span>Vizsga</span></a>
+  <a href="#/tobb" data-nav="tobb"><span class="bi">☰</span><span>Több</span></a>
+</nav>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data-topics.js"></script>
+<script src="js/data-theory-1.js"></script>
+<script src="js/data-theory-2.js"></script>
+<script src="js/data-theory-3.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

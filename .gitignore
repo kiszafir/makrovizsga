@@ -1,0 +1,22 @@
+# Eredeti tananyagok: nem kerülnek fel a repóba
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.odt
+*.odp
+*.rtf
+*.zip
+/*.png
+/*.jpg
+/*.jpeg
+Képernyőkép*
+
+# Helyi eszközök, ideiglenes fájlok
+.claude/
+_*.js
+.DS_Store
+Thumbs.db
