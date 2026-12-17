@@ -92,6 +92,7 @@ function viewHome() {
   const cont = App.exam && !App.exam.done ? '<div class="note info"><b>Folyamatban van egy vizsgaszimuláció.</b> <a href="#/vizsgazas">Folytatás</a></div>'
     : App.session && App.session.idx < App.session.items.length ? `<div class="note info"><b>Félbehagyott gyakorlás:</b> ${esc(App.session.title)} (${App.session.idx + 1}/${App.session.items.length}). <a href="#/gyakorlas">Folytatás</a></div>` : '';
   const modes = [
+    ['#/igazi', '🎓', 'Igazi vizsga', 'Az 1. és a 2. mintavizsga feladatai eredeti sorrendben, részletes magyarázattal.'],
     ['#/tanulas', '📖', 'Tanulás', 'Témakörönként végigvisz az anyagon, egyszerű magyarázatokkal.'],
     ['#/elmelet', '💡', 'Elmélet gyakorlás', `${THEORY.length} tesztkérdés az eredeti válaszlehetőségekkel.`],
     ['#/szamolas', '🧮', 'Számolás gyakorlás', 'A PDF feladatai és ugyanolyanok új számokkal, segítséggel.'],
@@ -381,6 +382,7 @@ function viewSources() {
 }
 function viewMore() {
   setView(`<h1>Több</h1><div class="toc">
+    <a href="#/igazi"><span>🎓 Igazi vizsga (1. és 2. mintavizsga)</span><span>›</span></a>
     <a href="#/vegyes"><span>🔀 Vegyes mód</span><span>›</span></a><a href="#/hibak"><span>🔁 Hibáim újragyakorlása</span><span>›</span></a>
     <a href="#/abrak"><span>📈 Interaktív ábrák</span><span>›</span></a><a href="#/forrasok"><span>📋 Kérdéslista és források</span><span>›</span></a></div>
     <section class="card"><h3>Haladás törlése</h3><p class="muted small">Minden eddigi eredményed törlődik ebből a böngészőből. Ezt nem lehet visszavonni.</p><button class="btn danger" id="reset">Haladás törlése</button></section>`);
@@ -388,12 +390,12 @@ function viewMore() {
 }
 
 /* ───────── Útválasztó ───────── */
-const VIEWS = { home: viewHome, tanulas: viewLearn, elmelet: viewTheorySetup, szamolas: viewCalcSetup, vegyes: viewMixedSetup, vizsga: viewExamSetup, vizsgazas: viewExam, hibak: viewMistakes, gyakorlas: viewSession, abrak: viewCharts, forrasok: viewSources, tobb: viewMore };
+const VIEWS = { home: viewHome, tanulas: viewLearn, elmelet: viewTheorySetup, szamolas: viewCalcSetup, vegyes: viewMixedSetup, vizsga: viewExamSetup, vizsgazas: viewExam, hibak: viewMistakes, gyakorlas: viewSession, abrak: viewCharts, forrasok: viewSources, tobb: viewMore, igazi: viewReal };
 function route() {
   clearInterval(App.timer); App.timer = null; appEl.onclick = null;
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent), name = VIEWS[parts[0]] ? parts[0] : 'home';
   const nav = name === 'gyakorlas' ? (App.session ? App.session.nav : 'home') : name === 'vizsgazas' ? 'vizsga' : name;
-  const mobileMore = ['vegyes', 'hibak', 'abrak', 'forrasok', 'tobb'];
+  const mobileMore = ['vegyes', 'hibak', 'abrak', 'forrasok', 'tobb', 'igazi'];
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav || (a.dataset.nav === 'tobb' && mobileMore.includes(nav))));
   VIEWS[name](parts.slice(1));
   window.scrollTo(0, 0);

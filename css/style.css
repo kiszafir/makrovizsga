@@ -409,3 +409,10 @@ table.data.src { font-size: .88rem; }
 h2[id^="s-"] { scroll-margin-top: 76px; }
 
 @media print { .topbar, .bottomnav { display: none; } }
+
+/* Igazi vizsga */
+.ex-block.x { border-color: var(--accent); }
+.qfig { margin: 10px 0 12px; overflow-x: auto; }
+.qfig svg, .qfig img { max-width: 100%; height: auto; }
+.lq-why { font-weight: 400; font-size: .9rem; color: var(--muted); margin-top: 3px; }
+.learn-q .explain { margin-top: 12px; padding-top: 12px; }

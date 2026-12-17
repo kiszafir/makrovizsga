@@ -9,6 +9,7 @@ Interaktív makroökonómia vizsgafelkészítő. Statikus weboldal: szerver nél
 - **Tanulás mód:** 12 témakör, fogalmak egyszerű szavakkal és hétköznapi példákkal, minden vizsgakérdés négy lépésben elmagyarázva (egyszerűen, miért fontos, mit várnak a vizsgán, tipikus hibák).
 - **Elmélet gyakorlás:** 83 tesztkérdés az eredeti válaszlehetőségekkel, azonnali magyarázattal.
 - **Számolás gyakorlás:** 13 feladattípus, eredeti feladatok és új számokkal generált változatok, segítség gombbal és lépésenkénti megoldással.
+- **Igazi vizsga:** a két mintavizsga feladatai eredeti sorrendben és pontszámmal, gyakorló és vizsgaszerű módban, minden feladathoz részletes magyarázattal.
 - **Vegyes mód** és **vizsgaszimuláció** (időre, a végén értékeléssel).
 - **Haladáskövetés** a böngészőben, gyenge pontok, hibák újragyakorlása.
 - **Interaktív ábrák** csúszkákkal (TLH, kereslet–kínálat, fogyasztási függvény, pénzpiac és LM, pénzmultiplikátor, Phillips-görbe, IS, IS–LM és makrokereslet).

@@ -4,12 +4,20 @@
 const BASIS_T = {
   P: ['p', '✔ A dia megoldása szerint', 'A helyes válasz a PDF kitöltött mintájából származik.'],
   D: ['d', 'A diák anyagából', 'A válasz a PDF elméleti diáiból következik.'],
-  N: ['n', '⚠ Nem a tananyagodból ellenőrzött', 'Erre a kérdésre a mappában nincs válasz. A megoldás általános makroökonómiai tudáson alapul.']
+  N: ['n', '⚠ Nem a tananyagodból ellenőrzött', 'Erre a kérdésre a mappában nincs válasz. A megoldás általános makroökonómiai tudáson alapul.'],
+  /* Igazi vizsga (mintavizsgák) */
+  H: ['p', '✔ A mintavizsga megoldása', 'A helyes válasz a mintavizsgából származik.'],
+  K: ['d', 'Saját megoldás', 'A mintavizsga nem mutatja a helyes választ, a megoldás a tananyag alapján készült.'],
+  M: ['n', '⚠ nem hivatalos megoldás', 'A mintavizsga nem mutatja a helyes választ, és ez a megoldás nem biztos. Nézd meg a jegyzetedben is.']
 };
 const BASIS_C = {
   P: ['p', '✔ A dia megoldásával ellenőrizve', 'Az eredeti feladat eredményei megegyeznek a PDF megoldásával.'],
   S: ['n', '⚠ A PDF-ben nincs megoldás', 'A feladat a PDF-ből van, de megoldást nem ad hozzá. Az eredményt az app számolja.'],
-  U: ['n', '⚠ Saját összeállítás', 'A PDF csak vizsgatémaként említi, mintafeladat nincs hozzá.']
+  U: ['n', '⚠ Saját összeállítás', 'A PDF csak vizsgatémaként említi, mintafeladat nincs hozzá.'],
+  /* Igazi vizsga (mintavizsgák) */
+  H: ['p', '✔ A mintavizsga megoldása', 'Az eredmény a mintavizsgából származik.'],
+  K: ['d', 'Saját megoldás', 'A mintavizsga nem mutatja az eredményt, a megoldás a tananyag képleteivel készült.'],
+  M: ['n', '⚠ nem hivatalos megoldás', 'A mintavizsga nem mutatja az eredményt, és ez a megoldás nem biztos.']
 };
 const THEORY_BY_ID = Object.fromEntries(THEORY.map(q => [q.id, q]));
 const KIND_HINT = {
@@ -30,7 +38,7 @@ function answerText(q) {
   return q.cats.map((c, ci) => { const it = q.items.filter(x => x.cat === ci); return it.length ? c + ': ' + it.map(x => x.t.replace(/^(\d+)\..*$/, '$1')).join(', ') : ''; }).filter(Boolean).join(' · ');
 }
 function explainHTML(q) {
-  return `<div class="ex-block a"><h4>Egyszerűen, példával</h4>${rich(q.a)}</div>
+  return `${q.x ? `<div class="ex-block x"><h4>Részletes magyarázat</h4>${rich(q.x)}</div>` : ''}<div class="ex-block a"><h4>Egyszerűen, példával</h4>${rich(q.a)}</div>
 <div class="ex-block b"><h4>Miért fontos ez?</h4>${rich(q.b)}</div>
 <div class="ex-block c"><h4>Így várják a vizsgán</h4>${rich(q.c)}</div>
 <div class="ex-block d"><h4>Tipikus hibák</h4>${rich(q.d)}</div>`;
@@ -57,7 +65,7 @@ function TheoryWidget(q, opts) {
       return `<div class="tfrow"><button type="button" class="opt" data-v="1" aria-pressed="false">Igaz</button><button type="button" class="opt" data-v="0" aria-pressed="false">Hamis</button></div>`;
     return q.items.map((it, i) => `<div class="clsitem" data-i="${i}"><div class="t">${richInline(it.t)}</div><div class="seg">${q.cats.map((c, ci) => `<button type="button" data-c="${ci}" aria-pressed="false">${esc(c)}</button>`).join('')}</div><div class="why"></div></div>`).join('');
   }
-  node.innerHTML = `${theoryTags(q)}<div class="qtext">${rich(q.q)}</div><div class="qhint">${KIND_HINT[q.kind]}</div>${body()}
+  node.innerHTML = `${theoryTags(q)}<div class="qtext">${rich(q.q)}</div>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="qhint">${KIND_HINT[q.kind]}</div>${body()}
     ${opts.exam ? '' : '<div class="btnrow"><button type="button" class="btn primary check" disabled>Ellenőrzés</button></div>'}<div class="feedback" aria-live="polite"></div>`;
 
   function paint() {
@@ -115,7 +123,7 @@ function TheoryWidget(q, opts) {
     $('.feedback', node).innerHTML = `<div class="verdict ${v[0]}">${v[1]}</div>${slip}
       ${q.kind === 'tf' && score === 1 ? `<p>${richInline(q.fix)}</p>` : ''}
       ${q.warn ? `<div class="note warn"><b>Figyelem:</b> ${richInline(q.warn)}</div>` : ''}
-      ${q.basis === 'N' ? `<div class="note warn small">${BASIS_T.N[2]}</div>` : ''}
+      ${q.basis === 'N' || q.basis === 'M' ? `<div class="note warn small">${BASIS_T[q.basis][2]}</div>` : ''}
       ${score >= 0.999 ? `<details class="more"><summary>Magyarázat: miért ez a helyes?</summary><div class="explain">${ex}</div></details>` : `<div class="explain">${ex}</div>`}`;
   }
 
