@@ -3,7 +3,9 @@
    - elméleti kérdés: mint a data-theory-*.js-ben (kind: single | multi | tf | classify), plusz
        pts  = a feladat pontszáma,
        x    = részletes magyarázat (a négy megszokott blokk előtt jelenik meg),
-       fig  = opcionális ábra vagy táblázat (nyers HTML/SVG);
+       fig  = opcionális ábra vagy táblázat (nyers HTML/SVG),
+       stem = a több részkérdéshez közös bevezető szöveg, no = sorszám, ha a feladat részkérdés (pl. '5b'),
+       title = rövid cím a listákhoz;
    - számolós feladat: realCalc({...}) – ugyanaz a szerkezet, amit a calc.js build() ad vissza
        (text, table, fields, hints, steps), fix számokkal.
    basis: 'H' = a mintavizsga megmutatja a helyes választ, 'K' = saját megoldás a tananyag alapján,
@@ -14,7 +16,7 @@ function realCalc(o) {
   return {
     id: o.id, pts: o.pts, kind: 'calc', topic: o.topic, origLabel: 'Eredeti vizsgafeladat',
     type: { id: o.id, topic: o.topic, title: o.title, src: '', basis: o.basis || 'K', note: o.note || '' },
-    text: o.text, table: o.table || '', fields: o.fields, hints: o.hints || [], steps: o.steps || []
+    title: o.short || '', no: o.no, text: o.text, table: o.table || '', grid: o.grid || null, fields: o.fields, hints: o.hints || [], steps: o.steps || []
   };
 }
 
@@ -247,11 +249,238 @@ realCalc({
   ]
 })
   ] },
-  { n: 2, id: 'iv2', title: '2. igazi vizsga', minutes: null, tasks: [] }
+  { n: 2, id: 'iv2', title: '2. igazi vizsga', minutes: null, tasks: [
+/* ───────────── 1. ───────────── */
+{
+  id: 'iv2-01', no: '1', pts: 10, topic: 'mutatok', kind: 'classify', basis: 'M',
+  q: 'Döntse el az alábbi állításokról, hogy igaz vagy hamis!',
+  cats: ['Igaz', 'Hamis'],
+  warn: 'Az 1. állítás (GDP) megfogalmazása pontatlan, ezért a megoldása nem hivatalos. A másik négy a tananyag definícióiból következik.',
+  items: [
+    { t: 'Bruttó hazai termék (GDP) az országban adott évben előállított termékek és szolgáltatások összértéke.', cat: 0, why: '⚠ nem hivatalos megoldás. A GDP alapdefiníciója: az ország területén egy év alatt előállított termékek és szolgáltatások értéke. Pontosan a VÉGSŐ felhasználásra szánt termékeké (GDP = GO − termelő fogyasztás). Ha a tanárod szigorúan veszi a „végső” szó hiányát, hamisnak is számíthat. Tankönyvi definícióként igaznak vettem.' },
+    { t: 'A nomináljövedelem az a pénzösszeg, amennyit realizálunk.', cat: 0, why: 'A nominál = pénzben kifejezett. A nomináljövedelem az a pénzösszeg, amit ténylegesen megkapunk. A reáljövedelem azt mutatja, mennyi árut tudunk venni belőle.' },
+    { t: 'A fogyasztásnak a jövedelemtől függő részét a fogyasztási határhajlandóság határozza meg.', cat: 0, why: 'A fogyasztási függvény: $C = C_0 + \\hat{c} \\cdot Y$. Az autonóm rész ($C_0$) független a jövedelemtől, a jövedelemtől függő rész a $\\hat{c} \\cdot Y$, ahol $\\hat{c}$ a határhajlandóság.' },
+    { t: 'A háztartások az egyéni fogyasztás színterei.', cat: 0, why: 'A háztartási szektor a fogyasztó szereplő: itt zajlik az egyéni (személyes) fogyasztás. A közösségi fogyasztás színtere az állam.' },
+    { t: 'Az endogén változók alakulását a modell működése határozza meg.', cat: 0, why: 'Endogén = belső: az értékét a modell számolja ki (például az egyensúlyi jövedelem). Exogén = külső: kívülről adjuk meg (például az adó vagy a kormányzati kiadás).' }
+  ],
+  x: 'Öt állítás, mindegyik 2 pont. Ebben a feladatban mind az öt igaznak adódott, mert mind tankönyvi definíció:\n\n- **GDP**: az országban egy év alatt előállított (végső) termékek és szolgáltatások értéke.\n- **Nomináljövedelem**: a kapott pénzösszeg. **Reáljövedelem**: amennyit ér.\n- **Fogyasztási függvény**: $C = C_0 + \\hat{c} \\cdot Y$, a jövedelemfüggő rész a $\\hat{c} \\cdot Y$.\n- **Háztartás**: az egyéni fogyasztás helye.\n- **Endogén változó**: a modell határozza meg. **Exogén**: kívülről adott.',
+  a: 'Endogén és exogén: a sütemény íze (endogén) a recepttől függ. A sütő hőfoka (exogén) az, amit te állítasz be.',
+  b: 'Ezek az alapfogalmak, minden számolós feladat ezekre épül. Aki tudja a fogyasztási függvény két részét, az a 5. és a 6. feladatot is meg tudja oldani.',
+  c: 'Definíciók szó szerint: GDP, nominál- és reáljövedelem, autonóm és jövedelemfüggő fogyasztás, endogén és exogén változó.',
+  d: 'Tipikus hiba azt gondolni, hogy egy igaz–hamis blokkban biztosan van hamis is. Nem kötelező. Másik hiba: az endogént és az exogént felcserélni (endo = belső, exo = külső).'
+},
+/* ───────────── 2. ───────────── */
+{
+  id: 'iv2-02', no: '2', pts: 10, topic: 'penz', kind: 'classify',
+  q: 'Döntse el az alábbi állításokról, hogy igaz vagy hamis!',
+  cats: ['Igaz', 'Hamis'],
+  items: [
+    { t: 'A tranzakciós pénzkereslet a jövedelem növekedése esetén csökken.', cat: 1, why: 'Fordítva: ha több a jövedelem, többet vásárolunk, ehhez több pénz kell. A tranzakciós pénzkereslet a jövedelemmel együtt NŐ.' },
+    { t: 'A vagyontartási céllal tartott pénzkészlet a piaci kamatláb függvénye, azzal ellentétes irányban változik.', cat: 0, why: 'Ha magas a kamat, nem éri meg pénzt tartani, inkább befektetjük: a vagyontartási (spekulációs) pénzkereslet csökken. Alacsony kamatnál nő. Tehát ellentétesen mozog a kamattal.' },
+    { t: 'A fizetési eszköz funkció a pénz egyik alapfunkciója.', cat: 0, why: 'A pénz funkciói: értékmérő, forgalmi eszköz, fizetési eszköz, felhalmozási (kincsképző) eszköz, világpénz. A fizetési eszköz köztük van.' },
+    { t: 'A Fisher féle pénzforgalmi egyenlet a pénzmennyiség, az árszínvonal és a kibocsátás kapcsolatának összefüggését mutatja.', cat: 0, why: 'A Fisher-egyenlet: $M \\cdot V = P \\cdot Y$. M a pénzmennyiség, V a forgási sebesség, P az árszínvonal, Y a kibocsátás. Az állítás ezeket köti össze.' },
+    { t: 'A reálkamatláb a nominális kamatláb az inflációval korrigálva.', cat: 0, why: 'Reálkamat ≈ nominális kamat − infláció. Ha a bank 10%-ot fizet és 6% az infláció, valójában kb. 4%-kal érsz többet.' }
+  ],
+  x: 'Öt állítás, mindegyik 2 pont. Egy hamis van köztük, az első.\n\nA pénzkeresletnek két fő része van, és **ellentétesen viselkednek**:\n\n- **Tranzakciós pénzkereslet**: a vásárlásokhoz kell. A **jövedelemtől** függ, azzal **együtt** nő.\n- **Vagyontartási (spekulációs) pénzkereslet**: a **kamatlábtól** függ, azzal **ellentétesen** mozog.\n\nEbből lesz a pénzkeresleti függvény: $L = k \\cdot Y - h \\cdot r$. A 6. feladatban pontosan ezt kell használni (ott $k = 0{,}75$ és $h = 120$).',
+  a: 'Ha többet keresel, több pénzt tartasz a számládon a kiadásaidra (tranzakciós). Ha a bank magas kamatot ad a lekötésre, kevesebbet hagysz a folyószámlán (vagyontartási).',
+  b: 'Ez a két mondat adja az LM-görbét, és ebből számolod ki az egyensúlyi kamatot a 6. feladatban.',
+  c: 'Tranzakciós pénzkereslet: a jövedelem növekvő függvénye. Vagyontartási pénzkereslet: a kamatláb csökkenő függvénye. Fisher: $M \\cdot V = P \\cdot Y$. Reálkamat = nominális kamat − infláció.',
+  d: 'Tipikus hiba a két pénzkeresletet összekeverni: az elsőnél a „csökken” szó a csapda. Jegyezd meg: jövedelem ↑ → pénzkereslet ↑, kamat ↑ → pénzkereslet ↓.'
+},
+/* ───────────── 3. ───────────── */
+{
+  id: 'iv2-03', no: '3', pts: 8, topic: 'islm', kind: 'classify', basis: 'M',
+  q: 'Döntse el az alábbi állításokról, hogy igaz vagy hamis!',
+  cats: ['Igaz', 'Hamis'],
+  warn: 'Az 1. állítás (a munkakínálat elméleti határa) megoldása nem hivatalos, a jegyzetedben nézd meg. A másik három a tananyagból következik.',
+  items: [
+    { t: 'A munkakínálat elméleti határa az ország állampolgárainak összlétszáma.', cat: 1, why: '⚠ nem hivatalos megoldás. Dolgozni csak a munkaképes korúak tudnak, ezért a munkakínálat felső határa a munkaképes korú népesség, nem az összes állampolgár (a gyerekek és az idősek nem számítanak bele). Ezért hamisnak vettem.' },
+    { t: 'Ha a központi bank csökkenti a pénzkínálatot az a reálpénzkínálatot is csökkenti, így változatlan kereslet mellett a kamat nő és az LM görbe felfelé tolódik.', cat: 0, why: 'Kevesebb pénz ($M$) változatlan árak mellett kisebb reálpénzkínálat ($M/P$). Ha a pénz iránti kereslet nem változik, a pénz „ára”, a kamat nő. Minden jövedelemszinthez magasabb kamat tartozik: az LM felfelé (balra) tolódik.' },
+    { t: 'A rögzített nominálbérek esetén az áru-, pénz- és értékpapírpiac egyensúlya mellett a munkanélküliség esélye minimális.', cat: 1, why: 'Éppen a rögzített (merev) bérek miatt lehet tartós munkanélküliség: a bér nem tud lemenni, így a munkapiac nem tisztul ki, hiába van egyensúlyban a többi piac. Ez a keynesi modell fő állítása.' },
+    { t: 'Az állami költségvetés egyenlege nem befolyásolja a piaci kamatlábat.', cat: 1, why: 'Befolyásolja. Ha az állam hiányt csinál és hitelt vesz fel, nő a hitel iránti kereslet, ettől nő a kamat. A magasabb kamat visszafogja a magánberuházásokat: ez a kiszorítási hatás.' }
+  ],
+  x: 'Négy állítás, mindegyik 2 pont. Egy igaz (az LM-görbés), három hamis.\n\n**Az igaz állítás lépésről lépésre:** jegybank csökkenti a pénzkínálatot → kisebb a reálpénzkínálat ($M/P$) → a pénz szűkösebb → **nő a kamat** → az **LM-görbe felfelé (balra) tolódik**. Ez a monetáris szűkítés (restrikció).\n\n**A hamisak:**\n- A munkakínálat határa a munkaképes korú népesség, nem az összes állampolgár.\n- Rögzített nominálbérnél a munkanélküliség esélye nem minimális, hanem éppen ez okozza.\n- A költségvetés hiánya emeli a kamatot (kiszorítási hatás).',
+  a: 'Kiszorítási hatás: ha az állam nagyon sok kölcsönt akar felvenni, a bankok drágábban adják a pénzt mindenkinek. A cégek a drága hitel miatt kevesebbet ruháznak be.',
+  b: 'Ezek a mondatok kötik össze a piacokat: mit tesz a jegybank a kamattal, mit a költségvetés, és miért lehet munkanélküliség akkor is, ha az árupiac egyensúlyban van.',
+  c: 'Pénzkínálat ↓ → LM felfelé (balra), kamat ↑. Költségvetési hiány ↑ → kamat ↑ → magánberuházás ↓ (kiszorítás). Merev nominálbér → kényszerű munkanélküliség.',
+  d: 'Tipikus hiba a „nem befolyásolja” és a „minimális” szavakon átsiklani. A hosszú, szakszerűen hangzó mondat (a 2.) itt éppen az igaz.'
+},
+/* ───────────── 4. ───────────── */
+realCalc({
+  id: 'iv2-04', no: '4', pts: 6, topic: 'allam', basis: 'K',
+  title: 'Négyszektoros jövedelemáramlás: a hiányzó adatok',
+  text: 'Egy négyszektoros makrogazdasági modellben egy meghatározott évben a makroszintű jövedelem 1400 egység volt. Ismerjük továbbá a következő jövedelemáramlások nagyságát: a kormányzati kiadások 90, a háztartás megtakarítása 0, a vállalati szektor megtakarítása 350, a háztartás adója 50, a vállalati szféra adója 110, az államtól a háztartásnak juttatott transzfer 30, míg a vállalatoké 40 volt. Az import 370 egységet ért el, és a külföld megtakarítása −60.\n\n**Számítsa ki a hiányzó adatokat!**',
+  fields: [
+    nf('C', 'fogyasztás:', 960),
+    nf('X', 'export:', 430),
+    nf('I', 'beruházások:', 290),
+    nf('Sg', 'az állami megtakarítás:', 0),
+    nf('W', 'a háztartásoknak kifizetett tényezőjövedelmek nagysága:', 980),
+    nf('Ydi', 'rendelkezésre álló jövedelem:', 960)
+  ],
+  hints: [
+    'Minden szereplőnél ugyanaz a szabály: bevétel = kiadás + megtakarítás. Kezdd azzal a szereplővel, akinél csak egy ismeretlen van: az állammal és a külfölddel.',
+    'A külföld megtakarítása = import − export. Az állam megtakarítása = beszedett adók − transzferek − kormányzati kiadás. A beruházást a négy megtakarítás összege fedezi.',
+    'A vállalat bevétele a jövedelem (Y) és a kapott transzfer, ebből fizeti a tényezőjövedelmet, az adót, a maradék a megtakarítása. A fogyasztás az $Y = C + I + G + X - IM$ egyenletből jön ki.'
+  ],
+  steps: [
+    { for: ['Sg'], t: 'Állami megtakarítás', why: 'Az állam bevétele a két adó (háztartás és vállalat). Kiadása a két transzfer és a kormányzati vásárlás. A különbség a megtakarítás. Itt éppen nulla, a költségvetés egyensúlyban van.',
+      tex: R`S_G = (50 + 110) - (30 + 40) - 90 = 160 - 70 - 90 = 0` },
+    { for: ['X'], t: 'Export', why: 'A külföld megtakarítása az, amennyivel többet adott el nekünk (import), mint amennyit vett tőlünk (export). Mivel ez negatív, az export nagyobb az importnál.',
+      tex: R`S_K = IM - X \;\Rightarrow\; -60 = 370 - X \;\Rightarrow\; X = 430` },
+    { for: ['I'], t: 'Beruházások', why: 'A beruházást a megtakarítások fedezik: háztartás + vállalat + állam + külföld.',
+      tex: R`I = S_H + S_V + S_G + S_K = 0 + 350 + 0 + (-60) = 290` },
+    { for: ['C'], t: 'Fogyasztás', why: 'A megtermelt jövedelmet négyfelé költik el: fogyasztás, beruházás, kormányzati kiadás és nettó export (export − import). Ebből a fogyasztás az egyetlen ismeretlen.',
+      tex: R`Y = C + I + G + X - IM \;\Rightarrow\; 1400 = C + 290 + 90 + 430 - 370 \;\Rightarrow\; C = 960` },
+    { for: ['W'], t: 'A háztartásoknak kifizetett tényezőjövedelem', why: 'A vállalat bevétele a kibocsátás értéke (Y) és az államtól kapott transzfer. Ebből fizeti a háztartásoknak a tényezőjövedelmet (bér, kamat, profit), az államnak az adót, a maradék a megtakarítása.',
+      tex: R`Y + TR_V = W + T_V + S_V \;\Rightarrow\; 1400 + 40 = W + 110 + 350 \;\Rightarrow\; W = 980` },
+    { for: ['Ydi'], t: 'Rendelkezésre álló jövedelem', why: 'Amit a háztartás ténylegesen elkölthet: a tényezőjövedelem és a kapott transzfer, mínusz az adó. Ellenőrzés: ez pontosan a fogyasztás és a háztartás megtakarításának összege (960 + 0).',
+      tex: R`Y_{DI} = W + TR_H - T_H = 980 + 30 - 50 = 960 = C + S_H` }
+  ]
+}),
+/* ───────────── 5. ───────────── */
+realCalc({
+  id: 'iv2-05a', no: '5a', pts: 2, topic: 'fogyasztas', basis: 'K',
+  title: 'Lyukas táblázat: fogyasztás és megtakarítás', short: 'Lyukas táblázat: fogyasztás és megtakarítás különböző kibocsátási szinteken',
+  text: 'Egy gazdaságban a fogyasztási függvény lineáris. Az alábbi lyukas táblázat különböző kibocsátási szinteken mutatja a fogyasztást és a megtakarítást.',
+  grid: { head: ['Y', 'C', 'S'], rows: [[{ v: '1500' }, { v: '1325' }, { f: 's1' }], [{ v: '3000' }, { f: 'c2' }, { f: 's2' }], [{ v: '5000' }, { v: '3950' }, { f: 's3' }]] },
+  fields: [
+    nf('s1', 'S, ha Y = 1500', 175, { grid: true }),
+    nf('c2', 'C, ha Y = 3000', 2450, { grid: true }),
+    nf('s2', 'S, ha Y = 3000', 550, { grid: true }),
+    nf('s3', 'S, ha Y = 5000', 1050, { grid: true })
+  ],
+  hints: [
+    'A megtakarítás mindig az, amit nem fogyasztunk el: $S = Y - C$. Két sorban ez azonnal kiszámolható.',
+    'A középső sorhoz kell a fogyasztási függvény. Lineáris, tehát a két ismert pontból kiszámolható a meredeksége: mennyivel nő a fogyasztás, ha a jövedelem 1500-ról 5000-re nő?',
+    'A meredekség a határhajlandóság: $(3950 - 1325) / (5000 - 1500)$. Utána az autonóm fogyasztás: $C_0 = 1325 - \\hat{c} \\cdot 1500$.'
+  ],
+  steps: [
+    { for: ['s1', 's3'], t: 'Megtakarítás a két teljes sorban', why: 'A jövedelemből kivonjuk a fogyasztást.',
+      tex: R`S = Y - C:\quad 1500 - 1325 = 175, \qquad 5000 - 3950 = 1050` },
+    { for: ['c2'], t: 'Fogyasztási határhajlandóság', why: 'Lineáris függvénynél a meredekség két pontból számolható: a fogyasztás változása osztva a jövedelem változásával.',
+      tex: R`\hat{c} = \frac{\Delta C}{\Delta Y} = \frac{3950 - 1325}{5000 - 1500} = \frac{2625}{3500} = 0{,}75` },
+    { for: ['c2'], t: 'Autonóm fogyasztás és a függvény', why: 'Az egyik ismert pontot behelyettesítjük: a fogyasztásból kivonjuk a jövedelemtől függő részt, a maradék az autonóm fogyasztás.',
+      tex: R`C_0 = 1325 - 0{,}75 \cdot 1500 = 1325 - 1125 = 200 \;\Rightarrow\; C = 200 + 0{,}75\,Y` },
+    { for: ['c2', 's2'], t: 'A középső sor', why: 'A függvénybe behelyettesítjük a 3000-et, a megtakarítás pedig megint a különbség.',
+      tex: R`C(3000) = 200 + 0{,}75 \cdot 3000 = 2450, \qquad S = 3000 - 2450 = 550` }
+  ]
+}),
+{
+  id: 'iv2-05b', no: '5b', pts: 2, topic: 'fogyasztas', kind: 'single',
+  title: 'Melyik a vonatkozó fogyasztási függvény?',
+  stem: 'Egy gazdaságban a fogyasztási függvény lineáris. Az alábbi lyukas táblázat különböző kibocsátási szinteken mutatja a fogyasztást és a megtakarítást.',
+  fig: '<div class="tablewrap"><table class="data"><tr><th>Y</th><th>C</th><th>S</th></tr><tr><td>1500</td><td>1325</td><td>?</td></tr><tr><td>3000</td><td>?</td><td>?</td></tr><tr><td>5000</td><td>3950</td><td>?</td></tr></table></div>',
+  q: 'A következők közül melyik a vonatkozó fogyasztási függvény?',
+  opts: ['$C = 300 + 0{,}7Y$', '$C = 300 + 0{,}8Y$', '$C = 200 + 0{,}8Y$', '$C = 200 + 0{,}75Y$'],
+  ans: 3,
+  ow: [
+    'Nem jó. Próba: $300 + 0{,}7 \\cdot 1500 = 1350$, de a táblázatban 1325 áll.',
+    'Nem jó. Próba: $300 + 0{,}8 \\cdot 1500 = 1500$, de a táblázatban 1325 áll.',
+    'Nem jó. Próba: $200 + 0{,}8 \\cdot 1500 = 1400$, de a táblázatban 1325 áll. Az autonóm rész stimmel, a meredekség nem.',
+    'Jó. Mindkét ismert pontra igaz: $200 + 0{,}75 \\cdot 1500 = 1325$ és $200 + 0{,}75 \\cdot 5000 = 3950$.'
+  ],
+  x: 'Két módon is megoldható.\n\n**1. Számolással.** A meredekség (határhajlandóság) a két ismert pontból:\n\n$$\\hat{c} = \\frac{3950 - 1325}{5000 - 1500} = \\frac{2625}{3500} = 0{,}75$$\n\nAz autonóm fogyasztás: $C_0 = 1325 - 0{,}75 \\cdot 1500 = 200$. Tehát $C = 200 + 0{,}75Y$.\n\n**2. Próbálgatással (vizsgán gyorsabb).** Helyettesítsd be az 1500-at mind a négy függvénybe. Csak az utolsó ad 1325-öt. Ellenőrzésnek az 5000-et is: $200 + 3750 = 3950$. Stimmel.',
+  a: 'Olyan, mint amikor két pontra egyenest húzol: két pont már egyértelműen megadja az egyenest.',
+  b: 'A fogyasztási függvényből jön minden más: a megtakarítás, a hányadok, és az egyensúlyi jövedelem is.',
+  c: '$\\hat{c} = \\Delta C / \\Delta Y$, majd $C_0 = C - \\hat{c} \\cdot Y$ egy ismert pontból. Feleletválasztósnál elég behelyettesíteni a táblázat adatait.',
+  d: 'Tipikus hiba csak az egyik pontot ellenőrizni. Mindig próbáld ki mindkettőt, mert egy rossz függvény is átmehet az egyik ponton.'
+},
+realCalc({
+  id: 'iv2-05c', no: '5c', pts: 2, topic: 'fogyasztas', basis: 'K',
+  title: 'Fogyasztási és megtakarítási hányad', short: 'Fogyasztási és megtakarítási hányad 5000 egységnyi jövedelemnél',
+  text: 'Egy gazdaságban a fogyasztási függvény lineáris. Az alábbi lyukas táblázat különböző kibocsátási szinteken mutatja a fogyasztást és a megtakarítást.',
+  table: '<table class="data"><tr><th>Y</th><th>C</th><th>S</th></tr><tr><td>1500</td><td>1325</td><td>?</td></tr><tr><td>3000</td><td>?</td><td>?</td></tr><tr><td>5000</td><td>3950</td><td>?</td></tr></table>',
+  fields: [
+    nf('ch', 'A fogyasztási hányad 5000 egységnyi jövedelem esetén:', 79, { unit: '%' }),
+    nf('sh', 'A megtakarítási hányad 5000 egységnyi jövedelem esetén:', 21, { unit: '%' })
+  ],
+  hints: [
+    'A hányad ÁTLAGOS mutató: a teljes fogyasztás osztva a teljes jövedelemmel. Nem ugyanaz, mint a határhajlandóság (0,75).',
+    'Az 5000-es sorból: C = 3950. A fogyasztási hányad $C/Y$, százalékban.',
+    'A két hányad összege mindig 100%.'
+  ],
+  steps: [
+    { for: ['ch'], t: 'Fogyasztási hányad', why: 'A jövedelem mekkora részét fogyasztják el. Az 5000-es sor adataival számolunk, és százalékban adjuk meg.',
+      tex: R`\frac{C}{Y} = \frac{3950}{5000} = 0{,}79 = 79\%` },
+    { for: ['sh'], t: 'Megtakarítási hányad', why: 'A jövedelem mekkora részét takarítják meg. A megtakarítás 5000 − 3950 = 1050. Gyorsabban: 100% − 79%.',
+      tex: R`\frac{S}{Y} = \frac{1050}{5000} = 0{,}21 = 21\% \qquad (100\% - 79\%)` }
+  ]
+}),
+/* ───────────── 6. ───────────── */
+{
+  id: 'iv2-06a', no: '6a', pts: 2, topic: 'is', kind: 'single',
+  title: 'Az IS-függvény Y-ra rendezett egyenlete',
+  stem: 'Egy gazdaság adatai a következők: a háztartások autonóm fogyasztása 250. Megszerzett pótlólagos jövedelmükből fogyasztásra 80%-ot költenek. Egyösszegű adóként 300 egységet szednek be tőlük. Az üzleti szféra autonóm beruházása 300 egységnyi. A beruházások kamatérzékenysége 20. Az állam közvetlen áruvásárlásokra 450 egységet költ.\n\nA pénzpiacon az alábbiak figyelhetők meg: a tranzakciós pénzkereslet a jövedelem függvényében 75%, a vagyontartási célú pénzkereslet kamatérzékenysége 120. Az autonóm pénzkereslet 0. A jegybank nominális pénzkínálata: 2700. Az árszínvonal P= 3.',
+  q: 'A következők közül melyik az IS-függvény Y-ra rendezett egyenlete?',
+  opts: ['$Y = 3800 - 100r$', '$Y = 5400 - 200r$', '$Y = 7900 - 125r$', '$Y = 3800 - 50r$'],
+  ans: 0,
+  ow: [
+    'Jó: az autonóm tagok összege 760, a multiplikátor 5, tehát $5 \\cdot 760 = 3800$ és $5 \\cdot 20 = 100$.',
+    'Nem jó: sem a 760-ból, sem a 20-ból nem jön ki 5-ös szorzóval. Tipikusan akkor adódik hasonló, ha az adót elfelejted levonni vagy rossz multiplikátorral számolsz.',
+    'Nem jó: a 125 nem lehet a kamat együtthatója, mert az $5 \\cdot 20 = 100$.',
+    'Nem jó: a 3800 stimmel, de a kamat együtthatója $5 \\cdot 20 = 100$, nem 50. A beruházás kamatérzékenységét is szorozni kell a multiplikátorral.'
+  ],
+  x: 'Az IS-görbe az **árupiac egyensúlya**: $Y = C + I + G$.\n\n**1. Írd fel a részeket.**\n- Fogyasztás: $C = 250 + 0{,}8 \\cdot (Y - 300)$ (az adót levonjuk a jövedelemből),\n- Beruházás: $I = 300 - 20r$,\n- Kormányzati kiadás: $G = 450$.\n\n**2. Helyettesíts be.**\n\n$$Y = 250 + 0{,}8(Y - 300) + 300 - 20r + 450$$\n\n$$Y = 0{,}8Y + 250 - 240 + 300 + 450 - 20r = 0{,}8Y + 760 - 20r$$\n\n**3. Rendezd Y-ra.**\n\n$$0{,}2Y = 760 - 20r \\;\\Rightarrow\\; Y = 3800 - 100r$$\n\nA 0,2-vel osztás ugyanaz, mint az 5-tel szorzás. Az 5 a kiadási multiplikátor: $1 / (1 - 0{,}8)$.',
+  a: 'Az IS azt mondja meg: adott kamat mellett mekkora jövedelemnél költik el pontosan azt, amit megtermeltek. Magasabb kamat → kevesebb beruházás → kisebb jövedelem, ezért negatív az r előjele.',
+  b: 'Ez az első lépés minden IS–LM feladatban. Ha ez megvan, a 6c feladat már csak egy egyenletrendszer.',
+  c: '$Y = C_0 + \\hat{c}(Y - T) + I_0 - a \\cdot r + G$, ebből $Y = \\dfrac{C_0 - \\hat{c}T + I_0 + G}{1 - \\hat{c}} - \\dfrac{a}{1 - \\hat{c}} \\cdot r$.',
+  d: 'Tipikus hibák: az adót nem szorzod meg 0,8-del (240 helyett 300-at vonsz le), vagy a 20r-t elfelejted 5-tel szorozni (így jön ki a hibás $3800 - 50r$ jellegű válasz).'
+},
+{
+  id: 'iv2-06b', no: '6b', pts: 1, topic: 'is', kind: 'single',
+  title: 'Az adómultiplikátor értéke',
+  stem: 'Egy gazdaság adatai a következők: a háztartások autonóm fogyasztása 250. Megszerzett pótlólagos jövedelmükből fogyasztásra 80%-ot költenek. Egyösszegű adóként 300 egységet szednek be tőlük. Az üzleti szféra autonóm beruházása 300 egységnyi. A beruházások kamatérzékenysége 20. Az állam közvetlen áruvásárlásokra 450 egységet költ.\n\nA pénzpiacon az alábbiak figyelhetők meg: a tranzakciós pénzkereslet a jövedelem függvényében 75%, a vagyontartási célú pénzkereslet kamatérzékenysége 120. Az autonóm pénzkereslet 0. A jegybank nominális pénzkínálata: 2700. Az árszínvonal P= 3.',
+  q: 'Mekkora ebben a gazdaságban az adómultiplikátor értéke?',
+  opts: ['−3', '5', '2', '−4'],
+  ans: 3,
+  ow: [
+    'Nem jó: −3 akkor lenne, ha a határhajlandóság 0,75 volna ($-0{,}75 / 0{,}25$). Itt 0,8.',
+    'Nem jó: az 5 a kiadási multiplikátor ($1 / (1 - 0{,}8)$), nem az adóé. Az adómultiplikátor mindig negatív.',
+    'Nem jó: az adómultiplikátor negatív, és a 2 semmilyen képletből nem jön ki ezekkel az adatokkal.',
+    'Jó: $-\\hat{c} / (1 - \\hat{c}) = -0{,}8 / 0{,}2 = -4$. Ha az adó 1 egységgel nő, a jövedelem 4 egységgel csökken.'
+  ],
+  x: 'Az adómultiplikátor azt mutatja meg, **mennyivel változik az egyensúlyi jövedelem, ha az adó 1 egységgel nő**.\n\n$$\\text{adómultiplikátor} = \\frac{-\\hat{c}}{1 - \\hat{c}} = \\frac{-0{,}8}{1 - 0{,}8} = \\frac{-0{,}8}{0{,}2} = -4$$\n\n**Miért negatív?** Mert az adóemelés elvesz az emberek jövedelméből, kevesebbet fogyasztanak, csökken a jövedelem.\n\n**Miért kisebb (abszolút értékben), mint a kiadási multiplikátor (5)?** Mert 1 egység adóból az emberek csak 0,8 egységnyi fogyasztásról mondanak le (a többit a megtakarításukból „fizetik”), így az első lökés csak 0,8, nem 1.\n\nA 6a feladatban is látszik: az IS-ben az adó $-0{,}8 \\cdot 300 = -240$-nel szerepel, ezt szorozza az 5-ös multiplikátor.',
+  a: 'Ha havi 10 ezerrel több adót vonnak tőled, nem 10 ezerrel költesz kevesebbet, csak 8 ezerrel. De ez a 8 ezer hiányzik a boltosnak, aki ezért szintén kevesebbet költ, és így tovább.',
+  b: 'A kormány ebből tudja, mekkora adócsökkentés kell egy adott élénkítéshez. Az is látszik belőle, hogy a kiadásnövelés (5) erősebb eszköz, mint az adócsökkentés (4).',
+  c: 'Kiadási multiplikátor: $1 / (1 - \\hat{c})$. Adómultiplikátor: $-\\hat{c} / (1 - \\hat{c})$. Transzfermultiplikátor: $\\hat{c} / (1 - \\hat{c})$.',
+  d: 'Tipikus hiba az 5-öt jelölni (az a kiadási multiplikátor), vagy lehagyni a negatív előjelet. Az adó és a jövedelem ellentétesen mozog.'
+},
+realCalc({
+  id: 'iv2-06c', no: '6c', pts: 7, topic: 'islm', basis: 'K',
+  title: 'IS–LM egyensúly: jövedelem, kamatláb, fogyasztás, beruházás', short: 'IS–LM egyensúly: jövedelem, kamatláb, fogyasztás, beruházás',
+  text: 'Egy gazdaság adatai a következők: a háztartások autonóm fogyasztása 250. Megszerzett pótlólagos jövedelmükből fogyasztásra 80%-ot költenek. Egyösszegű adóként 300 egységet szednek be tőlük. Az üzleti szféra autonóm beruházása 300 egységnyi. A beruházások kamatérzékenysége 20. Az állam közvetlen áruvásárlásokra 450 egységet költ.\n\nA pénzpiacon az alábbiak figyelhetők meg: a tranzakciós pénzkereslet a jövedelem függvényében 75%, a vagyontartási célú pénzkereslet kamatérzékenysége 120. Az autonóm pénzkereslet 0. A jegybank nominális pénzkínálata: 2700. Az árszínvonal P= 3.\n\n**Számítsa ki az egyensúlyi helyzetre vonatkozó alábbi adatokat!**',
+  fields: [
+    nf('Y', 'egyensúlyi jövedelem:', 2800),
+    nf('r', 'egyensúlyi kamatláb:', 10, { unit: '%' }),
+    nf('C', 'egyensúlyi fogyasztás:', 2250),
+    nf('I', 'egyensúlyi beruházás:', 100)
+  ],
+  hints: [
+    'Két egyenlet kell: az IS (árupiac) és az LM (pénzpiac). Az IS a 6a feladatból: $Y = 3800 - 100r$.',
+    'LM: a reálpénzkínálat egyenlő a pénzkereslettel. A reálpénzkínálat $M/P = 2700/3$. A pénzkereslet $0{,}75Y - 120r$.',
+    'Helyettesítsd az IS-t az LM-be, így csak r marad. Ha megvan a kamat, abból jön a jövedelem, a fogyasztás és a beruházás.'
+  ],
+  steps: [
+    { for: ['Y', 'r'], t: 'IS-görbe (árupiac)', why: 'Az árupiac egyensúlya: Y = C + I + G. A fogyasztásnál az adót levonjuk a jövedelemből. Ez ugyanaz, mint a 6a feladat.',
+      tex: R`Y = 250 + 0{,}8(Y - 300) + 300 - 20r + 450 \;\Rightarrow\; 0{,}2Y = 760 - 20r \;\Rightarrow\; Y = 3800 - 100r` },
+    { for: ['Y', 'r'], t: 'LM-görbe (pénzpiac)', why: 'A reálpénzkínálat (a nominális pénzkínálat osztva az árszínvonallal) egyenlő a pénzkereslettel. A pénzkereslet a jövedelemmel nő (tranzakciós, 75%), a kamattal csökken (vagyontartási, 120).',
+      tex: R`\frac{M}{P} = \frac{2700}{3} = 900 = 0{,}75\,Y - 120\,r` },
+    { for: ['r'], t: 'Egyensúlyi kamatláb', why: 'Az IS-ből kifejezett Y-t beírjuk az LM-be. Így egyetlen ismeretlen marad, a kamat.',
+      tex: R`0{,}75(3800 - 100r) - 120r = 900 \;\Rightarrow\; 2850 - 195r = 900 \;\Rightarrow\; r = \frac{1950}{195} = 10\,\%` },
+    { for: ['Y'], t: 'Egyensúlyi jövedelem', why: 'A kamatot visszaírjuk az IS-be.',
+      tex: R`Y = 3800 - 100 \cdot 10 = 2800` },
+    { for: ['C'], t: 'Egyensúlyi fogyasztás', why: 'A fogyasztás a rendelkezésre álló jövedelemtől függ: a jövedelemből levonjuk az adót.',
+      tex: R`C = 250 + 0{,}8 \cdot (2800 - 300) = 250 + 2000 = 2250` },
+    { for: ['I'], t: 'Egyensúlyi beruházás', why: 'A beruházási függvénybe beírjuk a kamatot. Ellenőrzés: C + I + G = 2250 + 100 + 450 = 2800 = Y, és a pénzpiacon 0,75 · 2800 − 120 · 10 = 900.',
+      tex: R`I = 300 - 20 \cdot 10 = 100` }
+  ]
+})
+  ] }
 ];
 
 REAL_EXAMS.forEach(x => x.tasks.forEach((t, i) => {
-  const src = `${x.title} · ${i + 1}. feladat`;
-  t.no = i + 1; t.pts = t.pts || 1;
+  t.no = String(t.no || i + 1);
+  const src = `${x.title} · ${t.no}. feladat`; t.pts = t.pts || 1; if (!t.title) delete t.title; if (!t.grid) delete t.grid;
   if (t.kind === 'calc') t.type.src = src; else { t.src = src; t.basis = t.basis || 'K'; }
 }));

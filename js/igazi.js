@@ -4,7 +4,7 @@
 const realExam = n => REAL_EXAMS.find(x => String(x.n) === String(n));
 const realMax = x => x.tasks.reduce((a, t) => a + t.pts, 0);
 const realIsCalc = t => t.kind === 'calc';
-const realTitle = t => realIsCalc(t) ? t.type.title : t.q;
+const realTitle = t => t.title || (realIsCalc(t) ? t.type.title : t.q);
 const realGrade = (t, a) => realIsCalc(t) ? gradeCalc(t, a).score : gradeTheory(t, a === undefined ? null : a);
 const realPts = p => num(Math.round(p * 100) / 100);
 function realHas(a) {
@@ -54,15 +54,15 @@ function realHome(x) {
       <a class="mode" href="#/igazi/${x.n}/vizsga" data-new="vizsga"><span class="ico">⏱️</span><b>Vizsgaszerűen</b><span>Közben nincs visszajelzés. A beadás után kapsz pontszámot és magyarázatot.</span></a>
       <a class="mode" href="#/igazi/${x.n}/megoldasok"><span class="ico">📖</span><b>Feladatok és magyarázatok</b><span>Az összes feladat a helyes válasszal és a részletes magyarázattal, végigolvasásra.</span></a>
     </section>
-    <section class="card"><h2>Feladatok</h2>${x.tasks.map(t => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border);flex-wrap:nowrap;align-items:flex-start"><span class="muted small" style="min-width:26px">${t.no}.</span><span style="flex:1">${richInline(realTitle(t))} <span class="muted small">· ${TOPIC[t.topic].icon} ${esc(TOPIC[t.topic].title)}</span></span><span class="pct small">${realPts(t.pts)} p</span></div>`).join('')}</section>`);
+    <section class="card"><h2>Feladatok</h2>${x.tasks.map(t => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border);flex-wrap:nowrap;align-items:flex-start"><span class="muted small" style="min-width:30px">${esc(t.no)}.</span><span style="flex:1">${richInline(realTitle(t))} <span class="muted small">· ${TOPIC[t.topic].icon} ${esc(TOPIC[t.topic].title)}</span></span><span class="pct small">${realPts(t.pts)} p</span></div>`).join('')}</section>`);
   appEl.onclick = e => { const a = e.target.closest('[data-new]'); if (a && !(cont && R.mode === a.dataset.new)) App.real = null; };
 }
 
 function realRun(x, R) {
   const n = x.tasks.length, t = x.tasks[R.idx], exam = R.mode === 'vizsga', last = R.idx + 1 === n;
   const cls = i => (i === R.idx ? 'cur ' : '') + (exam ? (realHas(R.answers[i]) ? 'done' : '') : (R.scores[i] == null ? '' : 'done'));
-  setView(`<div class="qhead"><b>${esc(x.title)}${exam ? ' · vizsgaszerűen' : ' · gyakorlás'}</b><span class="tag">${R.idx + 1} / ${n}</span><span class="tag src">${realPts(t.pts)} pont</span><span class="spacer"></span>${R.end ? '<span class="timer" id="timer"></span>' : ''}<a class="btn small ghost" href="#/igazi/${x.n}">Kilépés</a></div>
-    <div class="examnav">${x.tasks.map((y, i) => `<button type="button" data-i="${i}" class="${cls(i)}" aria-label="${i + 1}. feladat">${i + 1}</button>`).join('')}</div>
+  setView(`<div class="qhead"><b>${esc(x.title)}${exam ? ' · vizsgaszerűen' : ' · gyakorlás'}</b><span class="tag">${esc(t.no)}. feladat</span><span class="tag src">${realPts(t.pts)} pont</span><span class="spacer"></span>${R.end ? '<span class="timer" id="timer"></span>' : ''}<a class="btn small ghost" href="#/igazi/${x.n}">Kilépés</a></div>
+    <div class="examnav">${x.tasks.map((y, i) => `<button type="button" data-i="${i}" class="${cls(i)}" aria-label="${esc(y.no)}. feladat">${esc(y.no)}</button>`).join('')}</div>
     <section class="card" id="qcard"></section>
     <div class="btnrow"><button class="btn" id="prev" ${R.idx ? '' : 'disabled'}>← Előző</button><button class="btn${exam ? '' : ' primary'}" id="nxt" ${last ? 'disabled' : ''}>Következő →</button><span class="spacer"></span><button class="btn${exam || last ? ' primary' : ''}" id="finish">${exam ? 'Vizsga beadása' : 'Kiértékelés'}</button></div>`);
   const mark = () => { const b = $(`.examnav [data-i="${R.idx}"]`); if (b) b.className = cls(R.idx); };
@@ -121,12 +121,13 @@ function realSolutions(x) {
     const ans = q.kind === 'tf' ? `<div class="lq-tf ${q.ans ? '' : 'no'}">${q.ans ? '✓ Igaz' : '✗ Hamis'}</div>${q.fix ? `<p>${richInline(q.fix)}</p>` : ''}`
       : q.kind === 'classify' ? `<ul class="lq-opts cls">${q.items.map(it => `<li>${richInline(it.t)} → <b>${esc(q.cats[it.cat])}</b>${it.why ? `<div class="lq-why">${richInline(it.why)}</div>` : ''}</li>`).join('')}</ul>`
       : `<ul class="lq-opts">${q.opts.map((o, i) => `<li class="${ok(i) ? 'ok' : ''}">${richInline(o)}${q.ow && q.ow[i] ? `<div class="lq-why">${richInline(q.ow[i])}</div>` : ''}</li>`).join('')}</ul>`;
-    return `<article class="learn-q">${tags(q, BASIS_T[q.basis])}<div class="qtext">${rich(q.q)}</div>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}${ans}
+    return `<article class="learn-q">${tags(q, BASIS_T[q.basis])}${q.stem ? `<div class="task-text">${rich(q.stem)}</div>` : ''}${q.stem && q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="qtext">${rich(q.q)}</div>${q.fig && !q.stem ? `<div class="qfig">${q.fig}</div>` : ''}${ans}
       ${q.warn ? `<div class="note warn"><b>Figyelem:</b> ${richInline(q.warn)}</div>` : ''}<div class="explain">${explainHTML(q)}</div></article>`;
   };
   const calc = t => `<article class="learn-q">${tags(t, BASIS_C[t.type.basis])}<h3>🧮 ${esc(t.type.title)}</h3><div class="task-text">${rich(t.text)}</div>${t.table ? `<div class="tablewrap">${t.table}</div>` : ''}
+      ${t.grid ? `<div class="tablewrap"><table class="data"><tr>${t.grid.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${t.grid.rows.map(r => `<tr>${r.map(c => c.f ? `<td><b style="color:var(--ok)">${esc(fieldAnsText(t.fields.find(f => f.id === c.f)))}</b></td>` : `<td>${esc(c.v)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}
       ${t.type.note ? `<div class="note warn small"><b>Megjegyzés:</b> ${esc(t.type.note)}</div>` : ''}
-      <ul class="lq-opts cls">${t.fields.map(f => `<li>${richInline(f.label)}: <b>${esc(fieldAnsText(f))}</b></li>`).join('')}</ul>
+      <ul class="lq-opts cls">${t.fields.filter(f => !f.grid).map(f => `<li>${richInline(f.label)}: <b>${esc(fieldAnsText(f))}</b></li>`).join('')}</ul>
       <h4>Megoldás lépésenként</h4><div class="steps">${t.steps.map(s => `<div class="step"><h4>${esc(s.t)}</h4><div class="why">${richInline(s.why)}</div><div class="math">${tex(s.tex, true)}</div></div>`).join('')}</div></article>`;
   setView(`<p class="small"><a href="#/igazi/${x.n}">← ${esc(x.title)}</a></p><h1>📖 ${esc(x.title)}: feladatok és magyarázatok</h1>
     <p class="muted">Az összes feladat eredeti sorrendben. A <b>zöld</b> a helyes válasz, minden válasz alatt ott van, miért jó vagy miért nem.</p>
