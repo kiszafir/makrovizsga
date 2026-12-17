@@ -130,28 +130,31 @@ function viewLearn(parts) {
   const id = parts[0];
   if (!id || !TOPIC[id]) {
     const d = Store.load();
-    setView(`<h1>📖 Tanulás mód</h1><p class="muted">Válassz témakört. Mindegyikben először a fogalmakat magyarázom el, utána egyenként a vizsgakérdéseket.</p>
+    setView(`<h1>📖 Tanulás mód</h1><p class="muted">Válassz témakört. Mindegyik így épül fel: a lényeg pár pontban, a fogalmak röviden, aztán a vizsgakérdések a helyes válasszal.</p>
+      <div class="note info"><b>Kevés az időd?</b> Minden témakör tetején ott a „⚡ Ha csak ennyit jegyzel meg” doboz. Olvasd el azt, fusd át a kérdéseket (a zöld a helyes válasz), aztán nyomd meg a lap alján a „Gyakorlom a kérdéseket” gombot.</div>
       <div class="toc">${TOPICS.map((t, i) => { const s = stat(topicItems(t.id)); return `<a href="#/tanulas/${t.id}"><span><b>${i + 1}. ${t.icon} ${esc(t.title)}</b><br><span class="muted small">${esc(t.pages)} · ${theoryOf(t.id).length} kérdés${calcOf(t.id).length ? ' · ' + calcOf(t.id).length + ' számolós típus' : ''}</span></span><span class="pct">${d.learned[t.id] ? '✓ ' : ''}${s.pct}%</span></a>`; }).join('')}</div>`);
     return;
   }
   const t = TOPIC[id], L = LESSONS[id], qs = theoryOf(id), cs = calcOf(id), idx = TOPICS.findIndex(x => x.id === id), prev = TOPICS[idx - 1], next = TOPICS[idx + 1];
-  const optList = q => q.kind === 'tf' ? '<p class="muted small">Igaz vagy hamis?</p>'
-    : q.kind === 'classify' ? `<ul>${q.items.map(it => `<li>${richInline(it.t)}</li>`).join('')}</ul><p class="muted small">Csoportok: ${q.cats.map(esc).join(', ')}</p>`
-    : `<ul>${q.opts.map(o => `<li>${richInline(o)}</li>`).join('')}</ul>`;
-  const ansLine = q => q.kind === 'classify' ? q.items.map(it => `${richInline(it.t)} → <b>${esc(q.cats[it.cat])}</b>`).join('<br>')
-    : q.kind === 'multi' ? q.ans.map(i => '<b>' + richInline(q.opts[i]) + '</b>').join('<br>') : '<b>' + richInline(answerText(q)) + '</b>';
+  const lqTags = q => { const bt = BASIS_T[q.basis]; return `<div class="tags"><span class="tag src">${esc(q.src)}</span><span class="tag ${bt[0]}" title="${esc(bt[2])}">${bt[1]}</span>${q.extra ? '<span class="tag n">Képernyőképről</span>' : ''}${q.warn ? '<span class="tag n">⚠ Bizonytalan</span>' : ''}</div>`; };
+  const lqAns = q => q.kind === 'tf' ? `<div class="lq-tf ${q.ans ? '' : 'no'}">${q.ans ? '✓ Igaz' : '✗ Hamis'}</div>`
+    : q.kind === 'classify' ? `<ul class="lq-opts cls">${q.items.map(it => `<li>${richInline(it.t)} → <b>${esc(q.cats[it.cat])}</b></li>`).join('')}</ul>`
+    : `<ul class="lq-opts">${q.opts.map((o, i) => `<li class="${(q.kind === 'multi' ? q.ans.includes(i) : q.ans === i) ? 'ok' : ''}">${richInline(o)}</li>`).join('')}</ul>`;
   setView(`<p class="small"><a href="#/tanulas">← Témakörök</a></p>
-    <h1>${t.icon} ${esc(t.title)}</h1><p class="muted">${esc(t.pages)}</p>
-    <div class="lesson-nav"><button class="btn small" data-go="s-fog">1. Fogalmak</button>${L.charts.length ? '<button class="btn small" data-go="s-abra">2. Ábrák</button>' : ''}<button class="btn small" data-go="s-kerd">${L.charts.length ? 3 : 2}. Vizsgakérdések (${qs.length})</button>${cs.length ? '<button class="btn small" data-go="s-szam">Számolás (' + cs.length + ')</button>' : ''}</div>
-    <div class="note info">${richInline(L.intro)}</div>
-    <h2 id="s-fog">Fogalmak egyszerűen</h2>
+    <h1>${t.icon} ${esc(t.title)}</h1><p class="muted">${esc(t.pages)} · ${richInline(L.intro)}</p>
+    <div class="lesson-nav"><button class="btn small" data-go="s-key">⚡ A lényeg</button><button class="btn small" data-go="s-fog">Fogalmak</button>${L.charts.length ? '<button class="btn small" data-go="s-abra">Ábrák</button>' : ''}<button class="btn small" data-go="s-kerd">Vizsgakérdések (${qs.length})</button>${cs.length ? '<button class="btn small" data-go="s-szam">Számolás (' + cs.length + ')</button>' : ''}</div>
+    <section class="keybox" id="s-key"><h3>⚡ Ha csak ennyit jegyzel meg</h3>${rich(L.key)}</section>
+    <h2 id="s-fog">Fogalmak röviden</h2>
     ${L.cards.map(c => `<section class="card concept"><h3><span class="emoji">${c.e}</span> ${esc(c.t)}</h3>${rich(c.body)}</section>`).join('')}
     ${L.charts.length ? '<h2 id="s-abra">Ábrák: próbáld ki!</h2><div id="lessonCharts"></div>' : ''}
-    <h2 id="s-kerd">A vizsgakérdések egyenként</h2>
-    <p class="muted">Ezek pontosan a vizsgafelkészítő kérdései. Mindegyiknél: egyszerű magyarázat, miért fontos, mit várnak a vizsgán, és mik a tipikus hibák.</p>
-    ${qs.map((q, i) => `<article class="learn-q">${theoryTags(q)}<div class="qtext">${i + 1}. ${richInline(q.q)}</div>${optList(q)}
-      <div class="answer-line">Helyes válasz: ${ansLine(q)}</div>
-      ${q.warn ? `<div class="note warn"><b>Figyelem:</b> ${richInline(q.warn)}</div>` : ''}${explainHTML(q)}</article>`).join('')}
+    <h2 id="s-kerd">A vizsgakérdések a helyes válasszal</h2>
+    <p class="muted">Ezek pontosan a vizsgafelkészítő kérdései. A <b>zöld</b> a helyes válasz. Alatta egy egyszerű magyarázat, és az, amit a vizsgán várnak. A tipikus hibák egy kattintással nyílnak.</p>
+    <div class="btnrow"><button class="btn small" id="openAll">Minden részlet megnyitása</button></div>
+    ${qs.map((q, i) => `<article class="learn-q">${lqTags(q)}<div class="qtext">${i + 1}. ${richInline(q.q)}</div>${lqAns(q)}
+      ${q.warn ? `<div class="note warn"><b>Figyelem:</b> ${richInline(q.warn)}</div>` : ''}
+      <div class="ex-block a"><h4>Egyszerűen</h4>${rich(q.a)}</div>
+      <div class="ex-block c"><h4>Így várják a vizsgán</h4>${rich(q.c)}</div>
+      <details class="more lq-more"><summary>Tipikus hibák · miért fontos?</summary><div class="ex-block d"><h4>Tipikus hibák</h4>${rich(q.d)}</div><div class="ex-block b"><h4>Miért fontos ez?</h4>${rich(q.b)}</div></details></article>`).join('')}
     ${cs.length ? `<h2 id="s-szam">Számolós feladatok ebből a témakörből</h2>${cs.map(c => `<section class="card"><h3>🧮 ${esc(c.title)}</h3><p class="muted small">${esc(c.src)} · ${BASIS_C[c.basis][1]}</p>${c.note ? `<p class="small">${esc(c.note)}</p>` : ''}
       <div class="btnrow">${c.originals.length ? `<button class="btn primary small" data-calc="${c.id}" data-how="orig">Eredeti feladat megoldása</button>` : ''}<button class="btn small" data-calc="${c.id}" data-how="new">Gyakorlás új számokkal</button></div></section>`).join('')}` : ''}
     <section class="card"><h3>Kész vagy ezzel a témakörrel?</h3>
@@ -160,6 +163,8 @@ function viewLearn(parts) {
   const lc = $('#lessonCharts'); if (lc) L.charts.forEach(c => mountChart(lc, c));
   const lb = $('#learnedBtn'), paintL = () => { lb.textContent = Store.load().learned[id] ? '✓ Átnézve (visszavonás)' : 'Megjelölöm átnézettnek'; };
   lb.onclick = () => { const d = Store.load(); d.learned[id] = !d.learned[id]; Store.save(); paintL(); }; paintL();
+  const oa = $('#openAll');
+  oa.onclick = () => { const all = $$('.lq-more', appEl), open = !all.every(d => d.open); all.forEach(d => { d.open = open; }); oa.textContent = open ? 'Részletek becsukása' : 'Minden részlet megnyitása'; };
   $('#practiceTopic').onclick = () => startSession('Elmélet: ' + t.title, 'elmelet', qs.map(tItem), '#/tanulas/' + id);
   appEl.onclick = e => {
     const g = e.target.closest('[data-go]'), c = e.target.closest('[data-calc]');
