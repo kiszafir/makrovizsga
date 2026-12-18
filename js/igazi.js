@@ -48,22 +48,50 @@ const REAL_FORMULAS = [
 - Megtakarítási függvény: $S = Y - C = -C_0 + (1 - \hat{c}) \cdot Y$
 - Egyensúly két szektorban: $Y = \dfrac{C_0 + I}{1 - \hat{c}}$
 - Két pontból: $\hat{c} = \dfrac{\Delta C}{\Delta Y}$, utána $C_0 = C - \hat{c} \cdot Y$
-- Hányadok: $\dfrac{C}{Y}$ és $\dfrac{S}{Y}$, az összegük 100%. Ha a fogyasztási hányad 100%, akkor $C = Y$.` },
+- Hányadok: $\dfrac{C}{Y}$ és $\dfrac{S}{Y}$, az összegük 100%. Ha a fogyasztási hányad 100%, akkor $C = Y$.`, ex: R`**A) 1. vizsga, 12. feladat.** Adatok: $C_0 = 400$, $\hat{c} = 0{,}6$, $I = 100$.
+
+- **Fogyasztási függvény:** $C = 400 + 0{,}6Y$. Miért: a 400 a fix rész, a 0,6 a jövedelem szorzója.
+- **Megtakarítási függvény:** $S = -400 + 0{,}4Y$. Miért: $S = Y - C$, ezért a 400 előjele megfordul, és $1 - 0{,}6 = 0{,}4$.
+- **Egyensúlyi kibocsátás:** $Y = \dfrac{400 + 100}{1 - 0{,}6} = \dfrac{500}{0{,}4} = 1250$. Miért: amit megtermelnek, azt fogyasztásra és beruházásra költik ($Y = C + I$).
+- **Fogyasztás az egyensúlyban:** $C = 400 + 0{,}6 \cdot 1250 = 1150$. Ellenőrzés: $1150 + 100 = 1250$.
+- **Ahol a fogyasztási hányad 100%:** $400 + 0{,}6Y = Y$, ebből $Y = \dfrac{400}{0{,}4} = 1000$. Miért: ott mindent elfogyasztanak ($C = Y$), a megtakarítás 0.
+
+**B) 2. vizsga, 5. feladat.** Adatok: $Y = 1500$-nál $C = 1325$, $Y = 5000$-nél $C = 3950$.
+
+- **Határhajlandóság:** $\hat{c} = \dfrac{3950 - 1325}{5000 - 1500} = \dfrac{2625}{3500} = 0{,}75$. Miért: ennyivel nő a fogyasztás 1 egység plusz jövedelemtől.
+- **Autonóm fogyasztás:** $C_0 = 1325 - 0{,}75 \cdot 1500 = 200$, tehát $C = 200 + 0{,}75Y$.
+- **Hiányzó cellák:** $C(3000) = 200 + 0{,}75 \cdot 3000 = 2450$. A megtakarítás mindig $Y - C$: 175, 550 és 1050.
+- **Hányadok 5000-nél:** $\dfrac{3950}{5000} = 79\%$, a megtakarítási hányad $100 - 79 = 21\%$.` },
   { t: '2. IS–LM', pts: '10 pont', where: '2. vizsga 6a–6c', body: R`- IS: $Y = C_0 + \hat{c} \cdot (Y - T) + I_0 - a \cdot r + G$, majd rendezd Y-ra
 - LM: $\dfrac{M}{P} = k \cdot Y - h \cdot r$
 - Az IS-t írd be az LM-be: kijön $r$, abból $Y$, abból $C$ és $I = I_0 - a \cdot r$
-- Adómultiplikátor: $\dfrac{-\hat{c}}{1 - \hat{c}}$, kiadási multiplikátor: $\dfrac{1}{1 - \hat{c}}$` },
+- Adómultiplikátor: $\dfrac{-\hat{c}}{1 - \hat{c}}$, kiadási multiplikátor: $\dfrac{1}{1 - \hat{c}}$`, ex: R`**2. vizsga, 6. feladat.** Adatok: $C_0 = 250$, $\hat{c} = 0{,}8$, $T = 300$, $I_0 = 300$, $a = 20$, $G = 450$. Pénzpiac: $k = 0{,}75$, $h = 120$, $M = 2700$, $P = 3$.
+
+- **IS:** $Y = 250 + 0{,}8(Y - 300) + 300 - 20r + 450$, ebből $0{,}2Y = 760 - 20r$, vagyis $Y = 3800 - 100r$. Miért: az árupiacon $Y = C + I + G$, az adó pedig $0{,}8 \cdot 300 = 240$-nel csökkenti a fogyasztást.
+- **Adómultiplikátor:** $\dfrac{-0{,}8}{0{,}2} = -4$. Miért negatív: az adóemelés csökkenti a jövedelmet.
+- **LM:** $\dfrac{2700}{3} = 900 = 0{,}75Y - 120r$. Miért: a reálpénzkínálat egyenlő a pénzkereslettel.
+- **Kamat:** $0{,}75(3800 - 100r) - 120r = 900$, ebből $2850 - 195r = 900$, vagyis $r = 10\%$. Miért: az IS-t beírjuk az LM-be, így csak $r$ marad.
+- **Jövedelem:** $Y = 3800 - 100 \cdot 10 = 2800$.
+- **Fogyasztás:** $C = 250 + 0{,}8(2800 - 300) = 2250$. **Beruházás:** $I = 300 - 20 \cdot 10 = 100$.
+- **Ellenőrzés:** $2250 + 100 + 450 = 2800$. Stimmel.` },
   { t: '3. Négyszektoros jövedelemáramlás', pts: '6 pont', where: '2. vizsga 4. feladat', body: R`- Minden szereplőnél: **bevétel = kiadás + megtakarítás**
 - Állam: $S_G = \text{adók} - \text{transzferek} - G$
 - Külföld: $S_K = IM - X$
 - Beruházás: $I = S_H + S_V + S_G + S_K$
 - Árupiac: $Y = C + I + G + X - IM$
-- Rendelkezésre álló jövedelem $=$ tényezőjövedelem $+$ transzfer $-$ adó` }
+- Rendelkezésre álló jövedelem $=$ tényezőjövedelem $+$ transzfer $-$ adó`, ex: R`**2. vizsga, 4. feladat.** Adatok: $Y = 1400$, $G = 90$, $S_H = 0$, $S_V = 350$, $T_H = 50$, $T_V = 110$, $TR_H = 30$, $TR_V = 40$, $IM = 370$, $S_K = -60$.
+
+- **Állami megtakarítás:** $S_G = (50 + 110) - (30 + 40) - 90 = 0$. Miért: beszedett adók mínusz kifizetett transzferek mínusz kormányzati kiadás.
+- **Export:** $-60 = 370 - X$, tehát $X = 430$. Miért: a külföld megtakarítása az import és az export különbsége.
+- **Beruházás:** $I = 0 + 350 + 0 - 60 = 290$. Miért: a beruházást a négy megtakarítás fedezi.
+- **Fogyasztás:** $1400 = C + 290 + 90 + 430 - 370$, tehát $C = 960$.
+- **Tényezőjövedelem:** $1400 + 40 = W + 110 + 350$, tehát $W = 980$. Miért: a vállalat bevétele ($Y$ és a kapott transzfer) egyenlő azzal, amit kifizet és megtakarít.
+- **Rendelkezésre álló jövedelem:** $980 + 30 - 50 = 960$. Ellenőrzés: ez éppen $C + S_H = 960 + 0$.` }
 ];
 function realFormulas() {
   setView(`<p class="small"><a href="#/igazi">← Igazi vizsga</a></p><h1>🧾 Képletek a számolós feladatokhoz</h1>
     <p class="muted">A két mintavizsga számolós részéhez ennyi képlet kell. A sorrend a pontok arányát követi: ami több pontot ér, az van elöl.</p>
-    ${REAL_FORMULAS.map(f => `<section class="card"><h2>${esc(f.t)}</h2><div class="tags"><span class="tag p">${esc(f.pts)}</span><span class="tag src">${esc(f.where)}</span></div>${rich(f.body)}</section>`).join('')}
+    ${REAL_FORMULAS.map(f => `<section class="card"><h2>${esc(f.t)}</h2><div class="tags"><span class="tag p">${esc(f.pts)}</span><span class="tag src">${esc(f.where)}</span></div>${rich(f.body)}<div class="ex-block x" style="margin-top:14px"><h4>Példa a vizsgából: mit, hogyan, miért</h4>${rich(f.ex)}</div></section>`).join('')}
     <div class="keybox"><h3>⚠ Három dolog, amit a legtöbben elrontanak</h3>${rich(R`- Az adót $\hat{c}$-vel szorozva kell levonni: $\hat{c} \cdot T$, nem $T$.
 - A megtakarítási függvény első száma **negatív**: $-C_0$.
 - Az adómultiplikátor is **negatív**.`)}</div>
