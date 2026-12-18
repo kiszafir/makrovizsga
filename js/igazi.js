@@ -22,6 +22,7 @@ function realSave(x, R) {
 }
 
 function viewReal(parts) {
+  if (parts[0] === 'kepletek') return realFormulas();
   const x = realExam(parts[0]);
   if (!x) return realList();
   if (!x.tasks.length) return realEmpty(x);
@@ -37,7 +38,37 @@ function viewReal(parts) {
 function realList() {
   setView(`<h1>🎓 Igazi vizsga</h1>
     <p class="muted">A két mintavizsga feladatai eredeti sorrendben, eredeti szöveggel és pontszámmal. Minden feladathoz részletes magyarázat tartozik: miért az a jó válasz, miért rossz a többi, a számolósoknál lépésről lépésre.</p>
-    <div class="toc">${REAL_EXAMS.map(x => { const b = realBest(x); return `<a href="#/igazi/${x.n}"><span><b>${esc(x.title)}</b><br><span class="muted small">${x.tasks.length ? `${x.tasks.length} feladat · ${realPts(realMax(x))} pont` : 'Hamarosan'}</span></span><span class="pct">${b ? 'legjobb: ' + b.best.pct + '%' : '›'}</span></a>`; }).join('')}</div>`);
+    <div class="toc">${REAL_EXAMS.map(x => { const b = realBest(x); return `<a href="#/igazi/${x.n}"><span><b>${esc(x.title)}</b><br><span class="muted small">${x.tasks.length ? `${x.tasks.length} feladat · ${realPts(realMax(x))} pont` : 'Hamarosan'}</span></span><span class="pct">${b ? 'legjobb: ' + b.best.pct + '%' : '›'}</span></a>`; }).join('')}
+      <a href="#/igazi/kepletek"><span><b>🧾 Képletek a számolós feladatokhoz</b><br><span class="muted small">A két vizsga számolós részéhez kellő összes képlet, a pontok aránya szerint</span></span><span class="pct">›</span></a></div>`);
+}
+
+/* A két mintavizsga számolós feladataihoz kellő képletek, a pontok aránya szerinti sorrendben. */
+const REAL_FORMULAS = [
+  { t: '1. Fogyasztás és megtakarítás', pts: '16 pont a két vizsgában', where: '1. vizsga 12. feladat · 2. vizsga 5a–5c', body: R`- Fogyasztási függvény: $C = C_0 + \hat{c} \cdot Y$
+- Megtakarítási függvény: $S = Y - C = -C_0 + (1 - \hat{c}) \cdot Y$
+- Egyensúly két szektorban: $Y = \dfrac{C_0 + I}{1 - \hat{c}}$
+- Két pontból: $\hat{c} = \dfrac{\Delta C}{\Delta Y}$, utána $C_0 = C - \hat{c} \cdot Y$
+- Hányadok: $\dfrac{C}{Y}$ és $\dfrac{S}{Y}$, az összegük 100%. Ha a fogyasztási hányad 100%, akkor $C = Y$.` },
+  { t: '2. IS–LM', pts: '10 pont', where: '2. vizsga 6a–6c', body: R`- IS: $Y = C_0 + \hat{c} \cdot (Y - T) + I_0 - a \cdot r + G$, majd rendezd Y-ra
+- LM: $\dfrac{M}{P} = k \cdot Y - h \cdot r$
+- Az IS-t írd be az LM-be: kijön $r$, abból $Y$, abból $C$ és $I = I_0 - a \cdot r$
+- Adómultiplikátor: $\dfrac{-\hat{c}}{1 - \hat{c}}$, kiadási multiplikátor: $\dfrac{1}{1 - \hat{c}}$` },
+  { t: '3. Négyszektoros jövedelemáramlás', pts: '6 pont', where: '2. vizsga 4. feladat', body: R`- Minden szereplőnél: **bevétel = kiadás + megtakarítás**
+- Állam: $S_G = \text{adók} - \text{transzferek} - G$
+- Külföld: $S_K = IM - X$
+- Beruházás: $I = S_H + S_V + S_G + S_K$
+- Árupiac: $Y = C + I + G + X - IM$
+- Rendelkezésre álló jövedelem $=$ tényezőjövedelem $+$ transzfer $-$ adó` }
+];
+function realFormulas() {
+  setView(`<p class="small"><a href="#/igazi">← Igazi vizsga</a></p><h1>🧾 Képletek a számolós feladatokhoz</h1>
+    <p class="muted">A két mintavizsga számolós részéhez ennyi képlet kell. A sorrend a pontok arányát követi: ami több pontot ér, az van elöl.</p>
+    ${REAL_FORMULAS.map(f => `<section class="card"><h2>${esc(f.t)}</h2><div class="tags"><span class="tag p">${esc(f.pts)}</span><span class="tag src">${esc(f.where)}</span></div>${rich(f.body)}</section>`).join('')}
+    <div class="keybox"><h3>⚠ Három dolog, amit a legtöbben elrontanak</h3>${rich(R`- Az adót $\hat{c}$-vel szorozva kell levonni: $\hat{c} \cdot T$, nem $T$.
+- A megtakarítási függvény első száma **negatív**: $-C_0$.
+- Az adómultiplikátor is **negatív**.`)}</div>
+    <section class="card"><h3>Így rögzül a leggyorsabban</h3><p>Oldd meg kétszer papíron a két vizsga számolós feladatait, másodszor már a képletek megnézése nélkül.</p>
+      <div class="btnrow"><a class="btn primary" href="#/igazi/1/megoldasok">1. vizsga megoldásai</a><a class="btn" href="#/igazi/2/megoldasok">2. vizsga megoldásai</a></div></section>`);
 }
 function realEmpty(x) {
   setView(`<p class="small"><a href="#/igazi">← Igazi vizsga</a></p><h1>🎓 ${esc(x.title)}</h1>
